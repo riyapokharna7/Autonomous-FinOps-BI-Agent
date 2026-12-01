@@ -1,15 +1,19 @@
 import random
 from datetime import datetime, timedelta
 import mysql.connector
+import os
+from dotenv import load_dotenv
 
-DB_CONFIG = {
-    "host": "localhost",
-    "user": "root",
-    "password": "Riyapokharna@1234"  
-}
+load_dotenv(override=True)
 
 def build_enterprise_database():
-    conn = mysql.connector.connect(**DB_CONFIG)
+    conn = mysql.connector.connect(
+        host=os.getenv("MYSQL_HOST"),
+        port=int(os.getenv("MYSQL_PORT", 3306)),
+        user=os.getenv("MYSQL_USER"),
+        password=os.getenv("MYSQL_PASSWORD"),
+        database=os.getenv("MYSQL_DATABASE")
+    )
     cursor = conn.cursor()
 
     cursor.execute("CREATE DATABASE IF NOT EXISTS enterprise_finops_db;")

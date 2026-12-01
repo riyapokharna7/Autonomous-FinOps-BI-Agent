@@ -16,10 +16,11 @@ llm = ChatGroq(model="openai/gpt-oss-120b", temperature=0)
 
 def get_mysql_connection():
     return mysql.connector.connect(
-        host=os.getenv("MYSQL_HOST", "localhost"),
-        user=os.getenv("MYSQL_USER", "root"),
+        host=os.getenv("MYSQL_HOST"),
+        port=int(os.getenv("MYSQL_PORT", 3306)),
+        user=os.getenv("MYSQL_USER"),
         password=os.getenv("MYSQL_PASSWORD"),
-        database=os.getenv("MYSQL_DATABASE", "enterprise_finops_db"),
+        database=os.getenv("MYSQL_DATABASE")
     )
 
 
